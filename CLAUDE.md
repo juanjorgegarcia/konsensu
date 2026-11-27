@@ -11,9 +11,8 @@ backbone; the evidence gathered 2026-09-12/13 inverted that. The review pipeline
 itself is commodity (Mozilla.ai's Star Chamber, 2ndOpinion, agent-pragma all ship
 fan-out + structured findings + agreement tiers, none publishing evaluation numbers).
 
-**Status:** pre-alpha. Current deliverable is a registered report targeting
-**MSR 2027 Registered Reports — Stage 1 due 20 Nov 2026, 6 pages strict**, with
-Stage 2 to EMSE by 30 Sep 2027.
+**Status:** concluded (Nov 2026). The registered report targeting MSR 2027 was
+drafted but not submitted. See FINDINGS.md.
 
 The two original claims, stated honestly:
 

@@ -34,6 +34,22 @@ project-specific symbols, so two models describing the same bug almost never
 produced the same key. The resulting "near-zero overlap between vendors" looked like
 evidence of diversity but was mostly an artifact of the matcher.
 
+**Reproduce it.** `scripts/matcher-sweep.ts` recomputes the table from raw
+findings. On the public snapshot (1,135 findings, 50 runs, 14 lineages; runs on
+private codebases removed) the same pattern holds:
+
+| identity function | groups | multi-lineage | merge rate |
+| --- | ---: | ---: | ---: |
+| `path │ category │ code_path_type │ title[0:120]` | 1083 | 3 | **0.3%** |
+| `path │ category │ code_path_type` | 502 | 124 | 24.7% |
+| `path │ category` | 415 | 117 | 28.2% |
+| `path` | 242 | 104 | 43.0% |
+
+```bash
+tar -xzf corpus/archives/runs-snapshot-20260913-public.tar.gz
+bun scripts/matcher-sweep.ts runs
+```
+
 No paper I reviewed specifies its matching rule precisely enough to reproduce, so
 the same fragility probably applies to published cross-model comparisons.
 

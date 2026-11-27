@@ -110,7 +110,10 @@ and therefore cannot pass. `claude` works.
 ## Running it
 
 ```bash
-bun consensus-review.ts <diff-path>
+bun install && (cd infra && bun install)
+bun test                                   # 689 tests
+bun scripts/matcher-sweep.ts runs          # reproduce FINDINGS.md (extract the corpus archive first)
+bun consensus-review.ts <diff-path>        # needs provider CLIs; see Status
 ```
 
 Flags: `--tone narrative|caveman` (default `narrative`) selects output tone for the

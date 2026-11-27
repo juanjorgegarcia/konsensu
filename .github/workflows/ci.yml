@@ -7,11 +7,7 @@ on:
 
 jobs:
   test:
-    # Self-hosted ARM64 Linux runner (Hetzner CAX21) — migrated off
-    # GitHub-hosted runners after Actions billing hit limits 2026-05-12,
-    # then off Windows after jjg-runner-arm-1 came online 2026-05-16
-    # (PR #97). JJ_DESK Windows runner remains as fallback.
-    runs-on: [self-hosted, linux, arm64]
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
