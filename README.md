@@ -29,6 +29,24 @@ the literature in the shape it was written.
 **20 Nov 2026**. See
 [`docs/research/2026-09-13-registered-report-protocol-v0.md`](docs/research/2026-09-13-registered-report-protocol-v0.md).
 
+## How this project got here
+
+The direction changed three times, each time because evidence said the previous
+direction was wrong. The full record, written as it happened, is in
+[`docs/00-journey.md`](docs/00-journey.md).
+
+| when | what it was | why it changed |
+| --- | --- | --- |
+| Apr 2026 | [kuroboto](https://github.com/juanjorgegarcia/kuroboto): a mobile harness for Claude Code (permission prompts on Telegram, overnight autonomous runs) | Anthropic shipped the same capabilities natively (Channels, Remote Control, Routines). The harness became commodity. |
+| 30 Apr 2026 | A pre-registered study inside kuroboto: the same review prompt over 4 PRs and 8 model lineages | It reported **+444%** unique high-severity findings for the cross-vendor union over Anthropic-only. That looked like a product. |
+| May 2026 | konsensu as a product: a free-first, cross-vendor "consensus" reviewer to make autonomous coding agents trustworthy | Built fast: dispatch to 13+ lineages, normalisation, clustering, verdicts, cloud runners, replayable runs. 1,687 findings collected. |
+| 12–14 Sep 2026 | Reality check | Prior art already shipped the pipeline; the literature shows LLM errors are correlated; a matcher sweep showed the "near-zero overlap" behind +444% was mostly an artifact of how findings were matched. The product claims were retracted and the repo became a research programme, with a registered-report protocol for MSR 2027. |
+| Nov 2026 | Concluded | The registered report was not submitted. The matcher result was replicated on a published benchmark's data (c-CRAB), and the repository was published with [`FINDINGS.md`](FINDINGS.md). |
+
+What stayed constant was the question — *does model diversity make code review more
+trustworthy?* — and the habit of writing claims down before testing them, which is
+what made it possible to see when they failed.
+
 ## The claims, stated honestly
 
 **"Cross-vendor agreement is a trust signal."** The mechanism this depends on —
