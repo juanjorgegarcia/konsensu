@@ -107,6 +107,22 @@ and therefore cannot pass. `claude` works.
 - [`docs/adr/`](docs/adr/) — four live decision records; seventeen archived 2026-09-13
 - [`docs/00-journey.md`](docs/00-journey.md) — kuroboto → konsensu pivot story
 
+## What still runs (Nov 2026)
+
+Everything needed to check the findings runs offline, with no API keys:
+
+| what | command | status |
+| --- | --- | --- |
+| test suite | `bun test` | 689 passing |
+| matcher sweep, own corpus (Result 1) | `bun scripts/matcher-sweep.ts runs` | works |
+| matcher sweep, c-CRAB data (Result 1b) | `python3 scripts/ccrab-matcher-sweep.py x` | works |
+| replay archived runs with new scoring | `bun backtest.ts --against-runs "runs/*"` | works |
+| live multi-vendor review | `bun consensus-review.ts <diff>` | degraded: only the `claude` provider still works; see Status |
+
+The live fleet was not repaired on purpose: the research question no longer depends
+on new runs, and the provider landscape it targeted (free tiers, specific CLIs) has
+changed.
+
 ## Running it
 
 ```bash
