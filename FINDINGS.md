@@ -50,8 +50,42 @@ tar -xzf corpus/archives/runs-snapshot-20260913-public.tar.gz
 bun scripts/matcher-sweep.ts runs
 ```
 
-No paper I reviewed specifies its matching rule precisely enough to reproduce, so
-the same fragility probably applies to published cross-model comparisons.
+No paper I reviewed specifies its matching rule precisely enough to reproduce.
+Result 1b checks whether the same fragility appears on a published benchmark.
+
+## Result 1b: the same fragility on a published benchmark (c-CRAB)
+
+c-CRAB (arXiv:2603.23448) evaluates four review tools — Claude Code, Codex,
+Devin and PR-Agent — by applying each tool's findings and running generated tests
+against 234 human review comments, and releases every tool's raw findings. That
+makes it possible to compare text-based matching with an execution-verified notion
+of "two tools caught the same issue".
+
+`scripts/ccrab-matcher-sweep.py` first reproduces c-CRAB's union exactly (97 of
+234 comments resolved by at least one tool; 59 of 184 instances have a comment
+resolved by two or more tools). It then groups the 3,528 raw findings under the
+kind of identity functions used in text-based comparisons:
+
+| identity function | groups | multi-tool groups | merge rate | verified-agreement instances detected | other instances where the rule claims agreement |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `file │ type │ description[0:120]` | 3372 | 0 | **0.0%** | 0/59 | 0/125 |
+| `file │ type │ line//10` | 2781 | 370 | 13.3% | 54/59 | 97/125 |
+| `file │ line//10` | 2166 | 615 | 28.4% | 59/59 | 122/125 |
+| `file │ type` | 2038 | 546 | 26.8% | 59/59 | 120/125 |
+| `file` | 919 | 552 | **60.1%** | 59/59 | 125/125 |
+
+On the same findings, measured cross-tool agreement ranges from 0% to 60%
+depending only on the matcher. The strict text rule misses every case where the
+tests show the tools converged; the loose rules catch them all but also report
+agreement on almost every other instance.
+
+Caveat on the last column: c-CRAB only verifies the 234 comments it has tests
+for, so "no verified agreement" does not mean the tools never agreed on anything
+in that instance. The column is an upper bound on spurious agreement, not a
+measurement of it. The first point — a 0%–60% spread from the matcher alone —
+does not depend on that caveat. c-CRAB's own headline numbers are execution-based
+and are not affected by this; the risk is for anyone comparing tools by matching
+their text.
 
 ## Result 2: the project's own headline did not survive
 
@@ -78,8 +112,8 @@ The registered-report protocol
 lays out the questions this work could not settle:
 
 1. **Equal budget:** do N lineages beat N runs of the best single model?
-2. **Matcher sensitivity:** how much published complementarity survives a stricter
-   or looser identity function?
+2. **Matcher sensitivity:** Result 1b answers this for one benchmark (c-CRAB);
+   other published comparisons remain unchecked.
 3. **Mechanical precision:** can the false-positive cost of a union be estimated
    without hand-labelling every finding?
 4. **Adjudication:** are panels better as *judges* than as *generators*? Favourable

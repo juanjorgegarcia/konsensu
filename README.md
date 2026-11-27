@@ -112,7 +112,8 @@ and therefore cannot pass. `claude` works.
 ```bash
 bun install && (cd infra && bun install)
 bun test                                   # 689 tests
-bun scripts/matcher-sweep.ts runs          # reproduce FINDINGS.md (extract the corpus archive first)
+bun scripts/matcher-sweep.ts runs          # reproduce FINDINGS.md Result 1 (extract the corpus archive first)
+python3 scripts/ccrab-matcher-sweep.py x   # Result 1b, on c-CRAB's released data (see script header)
 bun consensus-review.ts <diff-path>        # needs provider CLIs; see Status
 ```
 
