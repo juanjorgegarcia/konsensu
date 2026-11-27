@@ -1,0 +1,77 @@
+{
+  "_doc": "Expected providers for konsensu's preflight smoke test (scripts/provider-smoke.sh). Per ADR 009 (konsensu owns invocation) + Gemini debate finding G1+G2 (environment validation lag). Each provider MUST pass binary-availability AND credential-validity checks before Phase 1 completes.",
+  "_version": "0.0.0-pre-alpha",
+  "_active_preset_reference": "see ~/.claude-octopus/config/lineages.json:active",
+  "providers": {
+    "claude": {
+      "kind": "cli",
+      "command": "claude",
+      "version_check": "claude --version",
+      "smoke_command": "echo 'Reply with exactly: ok' | claude -p --model sonnet --print",
+      "expected_substring": "ok",
+      "auth_kind": "oauth_subscription",
+      "notes": "Anthropic Claude Code CLI; OAuth subscription (Pro/Max). Same binary as parent context."
+    },
+    "codex": {
+      "kind": "cli",
+      "command": "codex",
+      "version_check": "codex --version",
+      "smoke_command": "echo 'Reply with exactly: ok' | codex exec --skip-git-repo-check --full-auto --model gpt-5.5 --sandbox workspace-write 'Reply with exactly: ok'",
+      "expected_substring": "ok",
+      "auth_kind": "oauth_subscription",
+      "notes": "OpenAI Codex CLI; OAuth subscription (ChatGPT Plus). Output uses -------- markers; awk-strip needed by callers."
+    },
+    "gemini": {
+      "kind": "cli",
+      "command": "gemini",
+      "version_check": "gemini --version",
+      "smoke_command": "echo 'context' | gemini -p 'Reply with exactly: ok' -o text --approval-mode yolo",
+      "expected_substring": "ok",
+      "auth_kind": "oauth_subscription",
+      "notes": "Google Gemini CLI; OAuth subscription (Gemini Advanced). Stdin via -p ''."
+    },
+    "copilot": {
+      "kind": "cli",
+      "command": "copilot",
+      "version_check": "copilot --version",
+      "smoke_command": "echo 'Reply with exactly: ok' | copilot --no-ask-user",
+      "expected_substring": "ok",
+      "auth_kind": "oauth_subscription",
+      "notes": "GitHub Copilot CLI; OAuth (Copilot Pro / GH Auth)."
+    },
+    "opencode": {
+      "kind": "cli",
+      "command": "opencode",
+      "version_check": "opencode --version",
+      "smoke_command": "echo 'Reply with exactly: ok' | opencode run -m google/gemini-2.5-flash 'Reply with exactly: ok'",
+      "expected_substring": "ok",
+      "auth_kind": "oauth_or_api_key",
+      "notes": "OpenCode multi-model gateway. Default model gemini-2.5-flash."
+    },
+    "ollama": {
+      "kind": "cli_local",
+      "command": "ollama",
+      "version_check": "ollama --version",
+      "smoke_command": "echo 'Reply with exactly: ok' | ollama run qwen2.5-coder",
+      "expected_substring": "ok",
+      "auth_kind": "none",
+      "notes": "Local LLM runner. Requires `ollama serve` running on http://localhost:11434. First run loads model (latency spike). qwen2.5-coder must be pulled (`ollama pull qwen2.5-coder`)."
+    },
+    "openrouter": {
+      "kind": "http_api",
+      "version_check": "echo 'http_api'",
+      "smoke_command": "_OR_SMOKE_PLACEHOLDER",
+      "expected_substring": "ok",
+      "auth_kind": "api_key",
+      "auth_env_var": "OPENROUTER_API_KEY",
+      "smoke_model": "google/gemma-4-31b-it:free",
+      "notes": "OpenRouter HTTP API (free tier). Requires OPENROUTER_API_KEY env var. Free-tier models hit 429 rate limits aggressively — smoke retries once with 5s delay."
+    }
+  },
+  "policy": {
+    "fail_mode": "soft_warn",
+    "fail_mode_doc": "soft_warn: log missing/failed providers but don't block run; treat as quorum loss. hard_fail: block run if any expected provider fails preflight.",
+    "min_pass_count": 4,
+    "min_pass_count_doc": "Minimum number of providers that MUST pass preflight for Phase 1 to consider the env valid. Below this, hard_fail regardless of fail_mode."
+  }
+}

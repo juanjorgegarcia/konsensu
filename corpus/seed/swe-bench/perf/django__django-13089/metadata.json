@@ -1,0 +1,26 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/13089",
+  "swe_bench_id": "django__django-13089",
+  "base_commit": "27c09043da52ca1f02605bf28600bfd5ace95ae4",
+  "environment_setup_commit": "65dfb06a1ab56c238cc80f5e1c31f61210c4577d",
+  "version": "3.2",
+  "difficulty": "<15 min fix",
+  "category": "perf",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 3,
+    "logic": 0,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bcach(?:e|ing|ed)\\b"
+  ],
+  "fix_patch_hash": "sha256:c7f622bd1f92618292a835ce84ab8039b1745d830e2a9c2a1c8a62188d0e5599",
+  "test_patch_hash": "sha256:0aab3978ad9da1ccce32ad7105014a88ec0055b35e766005b506d81c7492331b",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "cache.backends.db._cull sometimes fails with 'NoneType' object is not subscriptable\nDescription\n\t \n\t\t(last modified by Guillermo Bonvehí)\n\t \nI'm sporadically getting some cache errors using database backend.\nThe error is: 'NoneType' object is not subscriptable\nAnd the backtrace:\n/usr/local/lib/python3.7/site-packages/django/core/handlers/base.py:143→ _get_response\n/usr/local/lib/python3.7/site-packages/django/template/response.py:108→ render\n/usr/local/lib/python3.7/site-packages/django/utils/de"
+}

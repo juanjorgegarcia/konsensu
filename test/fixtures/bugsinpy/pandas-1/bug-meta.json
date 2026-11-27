@@ -1,0 +1,10 @@
+{
+  "bug_id": "pandas-1",
+  "project": "pandas",
+  "bug_number": 1,
+  "affected_file": "pandas/core/dtypes/common.py",
+  "affected_line": 599,
+  "category": "logic_error",
+  "buggy_commit": "",
+  "fixed_commit": ""
+}

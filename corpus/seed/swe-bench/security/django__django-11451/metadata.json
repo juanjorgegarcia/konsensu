@@ -1,0 +1,27 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/11451",
+  "swe_bench_id": "django__django-11451",
+  "base_commit": "e065b293878b1e3ea56655aa9d33e87576cd77ff",
+  "environment_setup_commit": "419a78300f7cd27611196e1e464d50fd0385ff27",
+  "version": "3.0",
+  "difficulty": "<15 min fix",
+  "category": "security",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 5,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bauth(?:entication|orization)?\\b",
+    "\\bsecret\\b|\\bcredentials?\\b|\\bpassword\\b"
+  ],
+  "fix_patch_hash": "sha256:36c3152d40b1b5653734204552615181633beaba076540961ba2153f2e817f7d",
+  "test_patch_hash": "sha256:3be0b90c27ce9d8b348c49ea3f37366923bcdc1f8017ffca2b8560a670f9bb0c",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "ModelBackend.authenticate() shouldn't make a database query when username is None\nDescription\n\t\nIt's easier to explain my issue by adding a comment in the current implementation of ModelBackend.authenticate():\n\tdef authenticate(self, request, username=None, password=None, **kwargs):\n\t\tif username is None:\n\t\t\tusername = kwargs.get(UserModel.USERNAME_FIELD)\n\t\t# At this point, username and password can be None,\n\t\t# typically if credentials are provided for another backend.\n\t\t# Continuing makes a us"
+}

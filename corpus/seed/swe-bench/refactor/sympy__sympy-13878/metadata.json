@@ -1,0 +1,26 @@
+{
+  "source_repo": "sympy/sympy",
+  "source_issue_url": "https://github.com/sympy/sympy/issues/13878",
+  "swe_bench_id": "sympy__sympy-13878",
+  "base_commit": "7b127bdf71a36d85216315f80c1b54d22b060818",
+  "environment_setup_commit": "ec9e3c0436fbff934fa84e22bf07f1b3ef5bfac3",
+  "version": "1.1",
+  "difficulty": ">4 hours",
+  "category": "refactor",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 3,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bsimpli(?:fy|fied|fication)\\b"
+  ],
+  "fix_patch_hash": "sha256:ed22192763dcd7277e313588c9792eaf52a7513574be95592fe597c26e8214c3",
+  "test_patch_hash": "sha256:1d3b8456d196a822d7ab9903af873bd005077b8f03cc184fd4ea8f29037c94fc",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Precompute the CDF of several distributions where integration doesn't work well\nThe way [continuous distributions](http://docs.sympy.org/dev/modules/stats.html#continuous-types) are implemented is that the density function (PDF) is defined, and then the cumulative distribution function (CDF) is meant to be obtained by integration. This often doesn't work well because integration is hard. In such cases we should have an internal `_cdf` method with a precomputed CDF, as is the case for Normal and "
+}

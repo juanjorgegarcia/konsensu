@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # Self-hosted ARM64 Linux runner (Hetzner CAX21) — migrated off
+    # GitHub-hosted runners after Actions billing hit limits 2026-05-12,
+    # then off Windows after jjg-runner-arm-1 came online 2026-05-16
+    # (PR #97). JJ_DESK Windows runner remains as fallback.
+    runs-on: [self-hosted, linux, arm64]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Linux inode replacement semantics let setup-bun rotate the
+          # binary even if a pre-installed bun is on PATH (cloud-init
+          # runs `bun.sh/install` as konsensu). On Windows we had to pin
+          # to avoid EBUSY against actions-runner.exe holding handles —
+          # no longer an issue on Linux.
+          bun-version: 1.3.13
+
+      - name: Install dependencies (root)
+        run: bun install --frozen-lockfile
+
+      - name: Install dependencies (infra)
+        # infra/ is a separate Pulumi sub-project with its own package.json
+        # and tsconfig (extends ../tsconfig.json). Must install BEFORE
+        # `bun test` from root because root bun-test discovers
+        # infra/**/*.test.ts and the module imports (@pulumi/pulumi,
+        # @pulumi/oci, zod, @iarna/toml) resolve through infra/node_modules.
+        # No --frozen-lockfile: bun.lock is gitignored at repo level.
+        working-directory: ./infra
+        run: bun install
+
+      - name: Type check (root)
+        # Root tsconfig has `"exclude": ["infra", "node_modules"]` so this
+        # only walks root .ts files. infra/ has its own type-check step.
+        run: bun run type-check
+
+      - name: Type check (infra)
+        working-directory: ./infra
+        run: bunx tsc --noEmit
+
+      - name: Run tests (root)
+        # Discovers root test/**/*.test.ts AND infra/**/*.test.ts (bun test
+        # walks the whole cwd tree by default). Both work because infra
+        # deps were installed in the step above.
+        run: bun test

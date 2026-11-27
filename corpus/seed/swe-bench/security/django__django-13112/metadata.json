@@ -1,0 +1,26 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/13112",
+  "swe_bench_id": "django__django-13112",
+  "base_commit": "09914ccf688974e068941f55412b930729bafa06",
+  "environment_setup_commit": "65dfb06a1ab56c238cc80f5e1c31f61210c4577d",
+  "version": "3.2",
+  "difficulty": "<15 min fix",
+  "category": "security",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 3,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bauth(?:entication|orization)?\\b"
+  ],
+  "fix_patch_hash": "sha256:ec15119cfa9f22a9c176c136a263118003a7d8abb7bd5836bbdbec2830822500",
+  "test_patch_hash": "sha256:89f0f9f1323cc92b095837fb7874256de5df27731aad182a722999773d2cee3a",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "makemigrations crashes for ForeignKey with mixed-case app name.\nDescription\n\t\nWhen i run \"python3 manage.py migrate\" on Django 3.1b1 shows me that error (Please, note that the code works well in 3.0)\nValueError: The field DJ_RegLogin.Content.category was declared with a lazy reference to 'dj_reglogin.category', but app 'dj_reglogin' isn't installed.\nmodel.py (Conflict Part)\nclass Category(models.Model):\n\ttitle = models.CharField(max_length=100, db_index=True)\n\tslug = models.SlugField(max_length="
+}

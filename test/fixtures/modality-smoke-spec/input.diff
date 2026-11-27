@@ -1,0 +1,11 @@
+diff --git a/docs/adr/099-example.md b/docs/adr/099-example.md
+new file mode 100644
+index 0000000..aaaaaaa
+--- /dev/null
++++ b/docs/adr/099-example.md
+@@ -0,0 +1,5 @@
++# ADR 099: Example decision
++
++**Status:** Accepted
++
++We have decided to do X without citing the relevant prior ADR.

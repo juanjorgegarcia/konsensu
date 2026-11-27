@@ -1,0 +1,6 @@
+{
+  "_doc": "Repo-level override: cloud_free_only preset has no anthropic provider (Claude isn't free on OpenRouter). Default DEFAULT_STRUCTURAL_QUORUM in lib/structural-quorum.ts requires anthropic and would deadlock the workflow at consensus-review.ts:281 (process.exit(1)). See PR #37 review.",
+  "_caveat": "This override weakens quorum for zero_cost/max presets when run locally from this checkout. Long-term fix is per-preset quorum field in the preset schema (deferred follow-up).",
+  "required_lineages": ["openai", "google"],
+  "eastern_min_count": 1
+}

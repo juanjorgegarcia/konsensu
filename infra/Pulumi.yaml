@@ -1,0 +1,7 @@
+name: konsensu-cloud-runner
+runtime:
+  name: nodejs
+  options:
+    typescript: true
+    packagemanager: bun
+description: konsensu cloud-runner provisioning — Phase 2 of konsensu init.

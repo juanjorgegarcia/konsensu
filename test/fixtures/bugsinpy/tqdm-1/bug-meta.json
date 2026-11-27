@@ -1,0 +1,10 @@
+{
+  "bug_id": "tqdm-1",
+  "project": "tqdm",
+  "bug_number": 1,
+  "affected_file": "tqdm/contrib/__init__.py",
+  "affected_line": 38,
+  "category": "null_reference",
+  "buggy_commit": "",
+  "fixed_commit": ""
+}

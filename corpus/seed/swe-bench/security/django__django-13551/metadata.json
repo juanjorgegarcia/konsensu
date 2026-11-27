@@ -1,0 +1,28 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/13551",
+  "swe_bench_id": "django__django-13551",
+  "base_commit": "7f9e4524d6b23424cf44fbe1bf1f4e70f6bb066e",
+  "environment_setup_commit": "65dfb06a1ab56c238cc80f5e1c31f61210c4577d",
+  "version": "3.2",
+  "difficulty": "<15 min fix",
+  "category": "security",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 7,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bauth(?:entication|orization)?\\b",
+    "\\bsecret\\b|\\bcredentials?\\b|\\bpassword\\b",
+    "\\bhash(?:ing)?\\b|\\bsign(?:ature|ing)?\\b"
+  ],
+  "fix_patch_hash": "sha256:8f5a82819897d01aeb410296dd4e602b3a8be84d8e31577167ffe9ed74c0dd45",
+  "test_patch_hash": "sha256:44ceca732e4c841a792e03c051e3c2b00255ddc4cc45635f3787dbaf32a6bd31",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Changing user's email could invalidate password reset tokens\nDescription\n\t\nSequence:\nHave account with email address foo@…\nPassword reset request for that email (unused)\nfoo@… account changes their email address\nPassword reset email is used\nThe password reset email's token should be rejected at that point, but in fact it is allowed.\nThe fix is to add the user's email address into ​PasswordResetTokenGenerator._make_hash_value()\nNothing forces a user to even have an email as per AbstractBaseUser. "
+}

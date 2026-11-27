@@ -1,0 +1,46 @@
+# Claude Code per-project session state (intent contracts, plans, local settings)
+.claude/
+
+# Octopus orchestrator state (created by orchestrate.sh)
+.claude-octopus/
+
+# Run logs (kept in docs/research/* if intentional artifacts)
+runs/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Bun
+node_modules/
+bun.lock
+*.tsbuildinfo
+
+# Konsensu run artifacts (gitignored — see docs/research/* for intentional artifacts)
+runs/
+.konsensu/runs/
+.konsensu/proposals/
+
+# Env / secrets (never commit — contains API keys)
+.env
+.env.*
+!.env.example
+
+# Per-user provisioning config (contains tenancy/compartment OCIDs that shouldn't leak).
+# `konsensu.config.example.toml` is the committed template.
+konsensu.config.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated presentations (regenerable from .md + .py)
+docs/presentations/*.pptx
+docs/presentations/*.pdf
+
+# Research artifacts (root-level only)
+/*.patch
+
+# Local worktrees
+.worktrees/

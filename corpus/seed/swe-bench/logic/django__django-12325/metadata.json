@@ -1,0 +1,24 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/12325",
+  "swe_bench_id": "django__django-12325",
+  "base_commit": "29c126bb349526b5f1cd78facbe9f25906f18563",
+  "environment_setup_commit": "0668164b4ac93a5be79f5b87fae83c657124d9ab",
+  "version": "3.1",
+  "difficulty": "1-4 hours",
+  "category": "logic",
+  "category_confidence": 0.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [],
+  "fix_patch_hash": "sha256:88a576600f625378c478021c4415421bda24b1146750e27616b7f4b47d855384",
+  "test_patch_hash": "sha256:90884d00181ceeb30fb0b84b8a77961e6ad444209a9e3e3b35b27f8698fbc2ee",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "pk setup for MTI to parent get confused by multiple OneToOne references.\nDescription\n\t\nclass Document(models.Model):\n\tpass\nclass Picking(Document):\n\tdocument_ptr = models.OneToOneField(Document, on_delete=models.CASCADE, parent_link=True, related_name='+')\n\torigin = models.OneToOneField(Document, related_name='picking', on_delete=models.PROTECT)\nproduces django.core.exceptions.ImproperlyConfigured: Add parent_link=True to appname.Picking.origin.\nclass Picking(Document):\n\torigin = models.OneToOne"
+}

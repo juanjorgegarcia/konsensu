@@ -1,0 +1,27 @@
+{
+  "source_repo": "psf/requests",
+  "source_issue_url": "https://github.com/psf/requests/issues/1766",
+  "swe_bench_id": "psf__requests-1766",
+  "base_commit": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+  "environment_setup_commit": "4bceb312f1b99d36a25f2985b5606e98b6f0d8cd",
+  "version": "2.0",
+  "difficulty": "<15 min fix",
+  "category": "security",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 5,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bauth(?:entication|orization)?\\b",
+    "\\bsecret\\b|\\bcredentials?\\b|\\bpassword\\b"
+  ],
+  "fix_patch_hash": "sha256:fdf4dc67f564bc801f1fe74b1e6000a3186f19acec083f7585caef1b58671b12",
+  "test_patch_hash": "sha256:8104cc2c46abb076affea41d2f19d40a908fbc696aee3115dfffc5b0354662b4",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "quote qop options in Digest Auth\nBased on RFC2617 (http://tools.ietf.org/html/rfc2617), the value of\n'qop-options' directive should be quoted with double quotes:\n\n```\nqop-options\n     This directive is optional, but is made so only for backward\n     compatibility with RFC 2069 [6]; it SHOULD be used by all\n     implementations compliant with this version of the Digest\n     scheme. If present, it is a quoted string of one or more\n     tokens indicating the \"quality of protection\" values supported"
+}

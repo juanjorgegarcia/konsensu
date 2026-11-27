@@ -1,0 +1,145 @@
+# konsensu
+
+> Does a panel of LLMs from different vendors actually help review code —
+> and if so, at which layer?
+
+> **Status: concluded (Nov 2026).** This research programme is no longer active.
+> The main result is negative and methodological: reported cross-model "agreement"
+> and "complementarity" in LLM code review depend heavily on how two findings are
+> declared to be the same finding. See [`FINDINGS.md`](FINDINGS.md) for the
+> one-page summary. The repository is published as-is for transparency and reuse.
+
+## What this is
+
+A research programme, plus the pipeline built to run it.
+
+konsensu dispatches the same review to a structurally diverse set of LLMs
+(Western frontier CLIs, Eastern open-weights, OpenRouter free tier), normalizes
+their findings, clusters them, and keeps replayable artifacts of every run. It
+has produced a corpus of **1687 findings across 13 lineages**, which is the
+dataset the research uses.
+
+It started as a product with research as a backbone. Evidence gathered
+2026-09-12/13 inverted that, for two reasons: the pipeline is commodity — Mozilla
+AI's Star Chamber, 2ndOpinion and `agent-pragma` all ship fan-out plus structured
+findings plus agreement tiers — and the central claim did not survive contact with
+the literature in the shape it was written.
+
+**Current deliverable:** a registered report targeting MSR 2027, Stage 1 due
+**20 Nov 2026**. See
+[`docs/research/2026-09-13-registered-report-protocol-v0.md`](docs/research/2026-09-13-registered-report-protocol-v0.md).
+
+## The claims, stated honestly
+
+**"Cross-vendor agreement is a trust signal."** The mechanism this depends on —
+independent models make independent errors, so agreement implies correctness —
+fails in two adjacent domains. Kim et al. (ICML 2025, 350+ models, [public
+replication package](https://github.com/nikhgarg/llm_correlated_errors_public))
+find models agree 60% of the time *when both are wrong*, against a 33% chance
+baseline, and that error correlation **rises** with capability. Kohli finds nine
+frontier judges carry ~2.18 independent votes, with unanimous panels still wrong
+about 9% of the time.
+
+Neither studies code review. Nobody has tested the claim directly in this domain,
+including us. It is a live question whose mechanism is in serious doubt.
+
+**"The cross-vendor union finds more real bugs."** The original headline was
++444% unique P0/P1 findings over an Anthropic-only baseline (kuroboto Spec R H1).
+**This is untested, and one of its supporting numbers is probably an artifact.**
+
+An earlier version of this README said "Pairwise Jaccard between lineages ≈ 0 on
+most pairs. Different vendors find structurally different bugs." Jaccard near zero
+is also exactly what you get from a matcher that never merges anything. Measured
+2026-09-13 over the same 1687 findings, varying only the rule that decides when
+two findings are the same finding:
+
+| identity function | groups | multi-lineage | merge rate |
+| --- | ---: | ---: | ---: |
+| `path │ category │ code_path_type │ title[0:120]` (what we shipped) | 1588 | 7 | **0.4%** |
+| drop title | 932 | 241 | 25.9% |
+| `path + category` | 775 | 255 | 32.9% |
+| `path` only | 465 | 233 | 50.1% |
+
+The merge rate moves 125× and the multi-lineage count moves 36×, on identical
+findings. The reason the shipped rule merges almost nothing: it hashes the model's
+free-text title, and titles name project-specific symbols, so two models describing
+the same bug rarely produce the same string.
+
+Every union, overlap and Jaccard figure in this literature depends on a choice like
+this, and no paper specifies its rule well enough to reproduce. That is now one of
+the research questions rather than a footnote.
+
+## What the research asks
+
+1. **Equal budget.** Do N distinct lineages detect more known defects than N runs of
+   the strongest single lineage? Published comparisons pit a diverse panel against a
+   *single* run, which is not a fair match. Where the control has been run, it has not
+   favoured diversity.
+2. **Matcher sensitivity.** How much reported cross-model complementarity is an
+   artifact of the identity function, in our numbers and in everyone else's?
+3. **Mechanical precision.** Can the false-positive cost of a union be estimated
+   without labeling every finding by hand?
+4. **Adjudication.** Does a panel of different lineages *judge* findings better than
+   the best single judge? Every favourable result in the literature is on the
+   adjudication side; every unfavourable one is on the generation side.
+
+Any outcome is publishable, including the one where konsensu's premise dies.
+
+## Status
+
+Concluded, Nov 2026. 689 tests, `tsc --noEmit` clean at the last commit.
+
+The registered report targeting MSR 2027 was drafted but not submitted.
+
+**The provider fleet is degraded, so new dispatch runs no longer work as configured.** `codex` fails on a
+removed `--full-auto` flag; Google retired Gemini Code Assist for individuals on
+2026-06-18; `.konsensu/structural-quorum.json` requires anthropic + openai + google
+and therefore cannot pass. `claude` works.
+
+## Where to start
+
+- [`FINDINGS.md`](FINDINGS.md) — one-page summary of what this project found
+- [`docs/research/2026-09-13-registered-report-protocol-v0.md`](docs/research/2026-09-13-registered-report-protocol-v0.md)
+  — research questions, analysis plan, falsification table, limitations
+- [`docs/research/2026-09-12-prior-art-and-thesis-status.md`](docs/research/2026-09-12-prior-art-and-thesis-status.md)
+  — the literature, verified, with a record of claims this project asserted and retracted
+- [`docs/learning/`](docs/learning/) — method lessons, each with the evidence that produced it
+- [`docs/adr/`](docs/adr/) — four live decision records; seventeen archived 2026-09-13
+- [`docs/00-journey.md`](docs/00-journey.md) — kuroboto → konsensu pivot story
+
+## Running it
+
+```bash
+bun consensus-review.ts <diff-path>
+```
+
+Flags: `--tone narrative|caveman` (default `narrative`) selects output tone for the
+sticky PR comment, arbiter reasoning and check-run summary; `--tone-intensity
+lite|full|ultra` (default `full`) sets caveman intensity and is a no-op under
+`narrative`. Repo-wide default via `konsensu.config.toml` `[review] tone`.
+
+Lineages come from the bundled `config/lineages.zero-cost.json`; override with
+`KONSENSU_LINEAGES_PATH`.
+
+## What konsensu is not
+
+Not a competitor to [Claude Octopus](https://github.com/nyldn/claude-octopus).
+Octopus is a workflow and context layer; konsensu owns its own provider dispatch so
+that baseline reviews are reproducible, and calls the CLIs directly rather than
+going through `probe-single`, which has four documented silent-failure modes on
+Windows.
+
+Not a product pitch. Earlier versions of this file claimed the +444% result was
+"empirically validated" and described a trust gate you could stamp a pull request
+with. Those claims are not supported by evidence we can currently show, and the
+work of showing them is what the protocol is for.
+
+## License
+
+MIT.
+
+## Acknowledgments
+
+- [kuroboto](https://github.com/juanjorgegarcia/kuroboto) — predecessor project, Spec R primary data source, now legacy
+- [claude-octopus](https://github.com/nyldn/claude-octopus) — multi-vendor orchestration runtime
+- The authors of c-CRAB, who shipped a full replication package when most of this field ships none

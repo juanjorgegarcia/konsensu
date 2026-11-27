@@ -1,0 +1,1 @@
+{"severity_raw":"P0","title":"Hardcoded credential in auth.py","evidence":"password = \"hardcoded_admin_2024\"","explanation":"Hardcoded password is a critical security vulnerability","category":"security","code_path_type":"auth","scope":"function","specificity":"high","is_holistic":false,"file_path":"auth.py","line":11,"confidence":0.99,"mechanically_verifiable":false}

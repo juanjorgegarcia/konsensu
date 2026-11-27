@@ -1,0 +1,26 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/13344",
+  "swe_bench_id": "django__django-13344",
+  "base_commit": "e39e727ded673e74016b5d3658d23cbe20234d11",
+  "environment_setup_commit": "65dfb06a1ab56c238cc80f5e1c31f61210c4577d",
+  "version": "3.2",
+  "difficulty": "1-4 hours",
+  "category": "API",
+  "category_confidence": 0.5,
+  "category_scores": {
+    "security": 0,
+    "perf": 3,
+    "logic": 0,
+    "refactor": 0,
+    "API": 3,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bdeprecat(?:e|ed|ion)\\b"
+  ],
+  "fix_patch_hash": "sha256:cd4ce142ef39fd702719df87d61b4d6c21d40a39985baf48a469c3fa9248459a",
+  "test_patch_hash": "sha256:f5a64bd24eaf102fc5e6fce0aa0bcc5ce6dd8a7d3a5c63e91f52e3375dc756dd",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Coroutine passed to the first middleware's process_response() instead of HttpResponse.\nDescription\n\t\nLike the title says, using ASGI (+ uvicorn in my case), the first middleware (according to the list in settings.py) receives a coroutine as its response parameter, while all other middlewares down the line receive a django.http.response.HttpResponse object.\nThis seems to have caused an issue in the django-cors-headers package which is often placed first in order:\n​https://github.com/adamchainz/dj"
+}

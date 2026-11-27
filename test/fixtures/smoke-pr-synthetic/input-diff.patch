@@ -1,0 +1,48 @@
+diff --git a/src/auth/users.ts b/src/auth/users.ts
+new file mode 100644
+index 0000000..a1b2c3d
+--- /dev/null
++++ b/src/auth/users.ts
+@@ -0,0 +1,38 @@
++import { db } from "../db";
++
++/**
++ * Fetch user by ID from the database.
++ * Used by the /api/users/:id endpoint.
++ */
++export async function getUserById(req: { params: { id: string } }) {
++  const user_id = req.params.id;
++  // BUG #1 (P0 security): SQL injection via string interpolation.
++  // user_id comes directly from URL params, no validation, interpolated
++  // into raw SQL. Attacker can pass `1; DROP TABLE users--` etc.
++  const result = await db.query(`SELECT * FROM users WHERE id=${user_id}`);
++  return result.rows[0];
++}
++
++/**
++ * Schedule a cleanup job and return immediately.
++ */
++export async function scheduleCleanup(userId: string) {
++  let cleanupDone = false;
++
++  // BUG #2 (P1 logic): Race condition.
++  // setTimeout fires async; the function returns before cleanup completes.
++  // Caller has no way to know when (or if) cleanup actually finished.
++  // If the process exits before the timer fires, cleanup is silently lost.
++  setTimeout(async () => {
++    await db.query(`DELETE FROM sessions WHERE user_id='${userId}'`);
++    cleanupDone = true;
++  }, 100);
++
++  return { scheduled: true, userId };
++}
++
++/**
++ * Hash a password before storing.
++ */
++export function hashPassword(plaintext: string): string {
++  // BUG #3 (P1 security): Using MD5 for password hashing.
++  // MD5 is cryptographically broken; should use bcrypt/argon2.
++  // No salt either — rainbow tables work directly.
++  return require("crypto").createHash("md5").update(plaintext).digest("hex");
++}

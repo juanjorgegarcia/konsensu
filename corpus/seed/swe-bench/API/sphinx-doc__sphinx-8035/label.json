@@ -1,0 +1,13 @@
+{
+  "was_buggy": true,
+  "bug_summary": "Support defining specific `:private-members:` for autodoc",
+  "fix_summary": "single-file fix in sphinx/ext/autodoc/__init__.py",
+  "label_source": "swe_bench",
+  "FAIL_TO_PASS": [
+    "tests/test_ext_autodoc_private_members.py::test_private_members"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_ext_autodoc_private_members.py::test_private_field",
+    "tests/test_ext_autodoc_private_members.py::test_private_field_and_private_members"
+  ]
+}

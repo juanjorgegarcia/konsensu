@@ -1,0 +1,9 @@
+diff --git a/auth.py b/auth.py
+index 0000000..1111111 100644
+--- a/auth.py
++++ b/auth.py
+@@ -10,6 +10,8 @@ def login(user, pwd):
++    password = "hardcoded_admin_2024"  # FIXME: secret in code
++    if pwd == password:
+         return True
+     return False

@@ -1,0 +1,26 @@
+{
+  "source_repo": "sympy/sympy",
+  "source_issue_url": "https://github.com/sympy/sympy/issues/22080",
+  "swe_bench_id": "sympy__sympy-22080",
+  "base_commit": "3f8c8c2377cb8e0daaf8073e8d03ac7d87580813",
+  "environment_setup_commit": "fd40404e72921b9e52a5f9582246e4a6cd96c431",
+  "version": "1.10",
+  "difficulty": "15 min - 1 hour",
+  "category": "security",
+  "category_confidence": 0.667,
+  "category_scores": {
+    "security": 2,
+    "perf": 0,
+    "logic": 1,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bhash(?:ing)?\\b|\\bsign(?:ature|ing)?\\b"
+  ],
+  "fix_patch_hash": "sha256:56f7c477f169c0215b38de32c58a27b45f28eacef1a54e6581587c3714e01a33",
+  "test_patch_hash": "sha256:3d413e43158c71ff7ba615210d9b268a7b31f05735d88a1471098904f9657650",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Mod function lambdify bug\nDescription:\r\nWhen lambdifying any function of structure like `expr * Mod(a, b)` sympy moves the multiplier into the first argument of Mod, like `Mod(expr * a, b)`, WHEN we specify `modules=[]`\r\n\r\nThis is an example from Sympy online shell\r\n```\r\n>>> from sympy import Mod, lambdify, symbols\r\n>>> x, y = symbols('x y')\r\n>>> expr = -Mod(x, y)\r\n>>> f = lambdify([x, y], expr)\r\n>>> f(3, 7)\r\n-3\r\n>>> inspect.getsource(f)\r\ndef _lambdifygenerated(x, y):\r\n    return (-mod(x, y))\r\n\r"
+}

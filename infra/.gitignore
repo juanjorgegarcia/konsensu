@@ -1,0 +1,10 @@
+node_modules/
+dist/
+Pulumi.*.yaml
+*.tfstate
+*.tfstate.backup
+.pulumi/
+.env
+.env.local
+*.log
+Pulumi.*.yaml.bak

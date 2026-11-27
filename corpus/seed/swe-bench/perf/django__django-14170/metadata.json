@@ -1,0 +1,27 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/14170",
+  "swe_bench_id": "django__django-14170",
+  "base_commit": "6efc35b4fe3009666e56a60af0675d7d532bf4ff",
+  "environment_setup_commit": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+  "version": "4.0",
+  "difficulty": "15 min - 1 hour",
+  "category": "perf",
+  "category_confidence": 0.857,
+  "category_scores": {
+    "security": 0,
+    "perf": 6,
+    "logic": 1,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\boptimi[sz](?:e|ation|ing)\\b",
+    "\\bquery (?:optimi[sz]|count|performance)"
+  ],
+  "fix_patch_hash": "sha256:df02fc2e1b8a022b44a889c026750b2808bb6e72378afec2e4dc40d61a53047a",
+  "test_patch_hash": "sha256:63e8639c3ff2120d3397aa35b9c37ea23522de83b9ce742e08dfe71526155b93",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Query optimization in YearLookup breaks filtering by \"__iso_year\"\nDescription\n\t \n\t\t(last modified by Florian Demmer)\n\t \nThe optimization to use BETWEEN instead of the EXTRACT operation in ​YearLookup is also registered for the ​\"__iso_year\" lookup, which breaks the functionality provided by ​ExtractIsoYear when used via the lookup.\nThis has unfortunately been broken ever since ExtractIsoYear was introduced in ​Django 2.2 via #28649 and wasn't easy to track down since ExtractIsoYear when used by "
+}

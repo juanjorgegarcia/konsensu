@@ -1,0 +1,37 @@
+# konsensu default review workflow — runs free preset on every PR.
+# Copy to .github/workflows/konsensu-review.yml and adjust as needed.
+
+name: konsensu review (free preset)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: [self-hosted, linux, arm64, konsensu, runner]
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate diff against base
+        run: |
+          git fetch origin "$GITHUB_BASE_REF"
+          git diff "origin/$GITHUB_BASE_REF...HEAD" > diff.patch
+
+      - name: Run konsensu review (free preset)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          bun consensus-review.ts diff.patch \
+            --preset=kuroboto_zero_cost \
+            --pr ${{ github.event.pull_request.number }} \
+            --review-only

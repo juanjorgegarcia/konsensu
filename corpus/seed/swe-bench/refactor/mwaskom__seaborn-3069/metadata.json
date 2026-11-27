@@ -1,0 +1,26 @@
+{
+  "source_repo": "mwaskom/seaborn",
+  "source_issue_url": "https://github.com/mwaskom/seaborn/issues/3069",
+  "swe_bench_id": "mwaskom__seaborn-3069",
+  "base_commit": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+  "environment_setup_commit": "d25872b0fc99dbf7e666a91f59bd4ed125186aa1",
+  "version": "0.12",
+  "difficulty": "15 min - 1 hour",
+  "category": "refactor",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 1,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bcosmetic\\b|\\bformatting\\b|\\bstyle\\b"
+  ],
+  "fix_patch_hash": "sha256:f209d3f9733c3c4bdcafb48f8601948c53ee16451e7775b33186439ccac7096c",
+  "test_patch_hash": "sha256:803d1a61b7ead9a5a445af41a94de488c5a2eb1a038b8ca53dc7ce620baaa7af",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Nominal scale should be drawn the same way as categorical scales\nThree distinctive things happen on the categorical axis in seaborn's categorical plots:\r\n\r\n1. The scale is drawn to +/- 0.5 from the first and last tick, rather than using the normal margin logic\r\n2. A grid is not shown, even when it otherwise would be with the active style\r\n3. If on the y axis, the axis is inverted\r\n\r\nIt probably makes sense to have `so.Nominal` scales (including inferred ones) do this too. Some comments on implem"
+}

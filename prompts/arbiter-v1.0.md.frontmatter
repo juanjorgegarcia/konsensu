@@ -1,0 +1,8 @@
+{
+  "version": "arbiter-v1.0",
+  "model": "claude-opus-4-7",
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "purpose": "arbiter",
+  "same_lineage_note": "Opus is Anthropic/Western-only — documented limitation, no v0 mitigation (spec §3.5)"
+}

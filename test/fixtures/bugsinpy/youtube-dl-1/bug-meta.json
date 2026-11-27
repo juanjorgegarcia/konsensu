@@ -1,0 +1,10 @@
+{
+  "bug_id": "youtube-dl-1",
+  "project": "youtube-dl",
+  "bug_number": 1,
+  "affected_file": "youtube_dl/utils.py",
+  "affected_line": 2574,
+  "category": "null_reference",
+  "buggy_commit": "",
+  "fixed_commit": ""
+}

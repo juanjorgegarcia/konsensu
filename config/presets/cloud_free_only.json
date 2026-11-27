@@ -1,0 +1,23 @@
+{
+  "cloud_free_only": {
+    "name": "cloud_free_only",
+    "description": "OpenRouter free-tier models only — no OAuth CLIs, no Ollama local. CI/CD-safe: only OPENROUTER_API_KEY required.",
+    "_lineages_distinct_count": 7,
+    "_cost_marginal_usd": 0,
+    "_hardware_target": "none_local",
+    "providers": [
+      { "id": "openrouter:free_general",      "role": "western_generalist",  "rationale": "Google Gemma 4 31B" },
+      { "id": "openrouter:free_gpt_oss_120b", "role": "western_large",       "rationale": "OpenAI OSS 120B" },
+      { "id": "openrouter:free_llama_70b",    "role": "western_instruct",    "rationale": "Meta Llama 3.3 70B" },
+      { "id": "openrouter:free_minimax",      "role": "eastern_startup",     "rationale": "MiniMax M2.5 free" },
+      { "id": "openrouter:free_glm",          "role": "eastern_zhipu",       "rationale": "z-ai/glm-4.5-air:free" },
+      { "id": "openrouter:free_ring",         "role": "eastern_inclusionai", "rationale": "inclusionai/ring-2.6-1t:free" },
+      { "id": "openrouter:free_baidu",        "role": "eastern_bigsearch",   "rationale": "baidu/cobuddy:free" }
+    ],
+    "merge_threshold": 85,
+    "plateau_delta": 5,
+    "quorum_min_count": 4,
+    "quorum_min_lineages": 3,
+    "auto_merge": { "enabled": false }
+  }
+}

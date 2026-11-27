@@ -1,0 +1,7 @@
+--- a/src/auth.ts
++++ b/src/auth.ts
+@@ -40,6 +40,6 @@
+ export function getUser(id: string) {
+-  return db.query(`SELECT * FROM users WHERE id=${id}`);
++  return db.query('SELECT * FROM users WHERE id=?', [id]);
+ }

@@ -1,0 +1,10 @@
+{
+  "bug_id": "pandas-2",
+  "project": "pandas",
+  "bug_number": 2,
+  "affected_file": "pandas/core/indexing.py",
+  "affected_line": 2016,
+  "category": "type_error",
+  "buggy_commit": "",
+  "fixed_commit": ""
+}

@@ -1,0 +1,26 @@
+{
+  "source_repo": "pydata/xarray",
+  "source_issue_url": "https://github.com/pydata/xarray/issues/4695",
+  "swe_bench_id": "pydata__xarray-4695",
+  "base_commit": "51ef2a66c4e0896eab7d2b03e3dfb3963e338e3c",
+  "environment_setup_commit": "1c198a191127c601d091213c4b3292a8bb3054e1",
+  "version": "0.12",
+  "difficulty": "15 min - 1 hour",
+  "category": "perf",
+  "category_confidence": 0.75,
+  "category_scores": {
+    "security": 0,
+    "perf": 3,
+    "logic": 1,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bbottleneck\\b"
+  ],
+  "fix_patch_hash": "sha256:c8f80ca2ab218e0728eb1b216f6d2c3c84588164291aa57387159a8e56c9901c",
+  "test_patch_hash": "sha256:caa6e339d0c54d084274c90fe9a6a06126e58c8145d9bc2f6038094ba7df8c6e",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Naming a dimension \"method\" throws error when calling \".loc\"\n#### Code Sample, a copy-pastable example if possible\r\n\r\n```python\r\nimport numpy as np\r\nfrom xarray import DataArray\r\nempty = np.zeros((2,2))\r\nD1 = DataArray(empty, dims=['dim1', 'dim2'],   coords={'dim1':['x', 'y'], 'dim2':['a', 'b']})\r\nD2 = DataArray(empty, dims=['dim1', 'method'], coords={'dim1':['x', 'y'], 'method':['a', 'b']})\r\n\r\nprint(D1.loc[dict(dim1='x', dim2='a')])    # works\r\nprint(D2.loc[dict(dim1='x', method='a')])  # does "
+}

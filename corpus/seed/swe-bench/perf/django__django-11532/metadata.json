@@ -1,0 +1,26 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/11532",
+  "swe_bench_id": "django__django-11532",
+  "base_commit": "a5308514fb4bc5086c9a16a8a24a945eeebb073c",
+  "environment_setup_commit": "419a78300f7cd27611196e1e464d50fd0385ff27",
+  "version": "3.0",
+  "difficulty": "15 min - 1 hour",
+  "category": "perf",
+  "category_confidence": 0.6,
+  "category_scores": {
+    "security": 0,
+    "perf": 3,
+    "logic": 2,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bcach(?:e|ing|ed)\\b"
+  ],
+  "fix_patch_hash": "sha256:7cc347f6cafe297ddfe4f7401b4b78cfa1b3500c998448afd58c6dea4f0c8a73",
+  "test_patch_hash": "sha256:7aab19e6d0e93d23ca7eb1b4ceca4f499b65317fee721a233c984aff448773fe",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Email messages crash on non-ASCII domain when email encoding is non-unicode.\nDescription\n\t\nWhen the computer hostname is set in unicode (in my case \"正宗\"), the following test fails: ​https://github.com/django/django/blob/master/tests/mail/tests.py#L368\nSpecifically, since the encoding is set to iso-8859-1, Python attempts to convert all of the headers to that encoding, including the Message-ID header which has been set here: ​https://github.com/django/django/blob/master/django/core/mail/message.p"
+}

@@ -1,0 +1,9 @@
+[
+  {"bug_id":"pandas-1","affected_file":"pandas/core/dtypes/common.py","affected_line":599,"category":"logic_error"},
+  {"bug_id":"pandas-2","affected_file":"pandas/core/indexing.py","affected_line":2016,"category":"type_error"},
+  {"bug_id":"pandas-3","affected_file":"pandas/core/series.py","affected_line":4684,"category":"type_error"},
+  {"bug_id":"youtube-dl-1","affected_file":"youtube_dl/utils.py","affected_line":2574,"category":"null_reference"},
+  {"bug_id":"youtube-dl-2","affected_file":"youtube_dl/extractor/common.py","affected_line":2007,"category":"logic_error"},
+  {"bug_id":"tqdm-1","affected_file":"tqdm/contrib/__init__.py","affected_line":38,"category":"null_reference"},
+  {"bug_id":"tqdm-2","affected_file":"tqdm/std.py","affected_line":485,"category":"logic_error"}
+]

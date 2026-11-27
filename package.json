@@ -1,0 +1,34 @@
+{
+  "name": "konsensu",
+  "version": "0.3.0",
+  "description": "Cross-vendor LLM consensus for autonomous code agent trust. Free-first by design.",
+  "module": "consensus-review.ts",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juanjorgegarcia/konsensu.git"
+  },
+  "scripts": {
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "type-check": "tsc --noEmit",
+    "pre-push": "bun run type-check && bun test",
+    "smoke:providers": "bash scripts/provider-smoke.sh"
+  },
+  "simple-git-hooks": {
+    "pre-push": "bun run pre-push"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "simple-git-hooks": "^2.13.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "minimatch": "^10.2.5"
+  },
+  "trustedDependencies": ["simple-git-hooks"]
+}

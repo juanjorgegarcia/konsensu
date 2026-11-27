@@ -1,0 +1,54 @@
+# konsensu paid-preset comparison — manual workflow_dispatch only.
+# Use sparingly; this exercises paid OpenRouter models.
+
+name: konsensu review (paid comparison)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number to review"
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  paid-review:
+    runs-on: [self-hosted, linux, arm64, konsensu, runner]
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch PR ref + generate diff
+        run: |
+          gh pr checkout ${{ inputs.pr_number }}
+          BASE=$(gh pr view ${{ inputs.pr_number }} --json baseRefName --jq .baseRefName)
+          git fetch origin "$BASE"
+          git diff "origin/$BASE...HEAD" > diff.patch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify OpenRouter credit cap is set
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          # Soft guard: print account balance before running.
+          # Hard guard lives in the OpenRouter dashboard credit cap.
+          curl -sS https://openrouter.ai/api/v1/credits \
+            -H "Authorization: Bearer $OPENROUTER_API_KEY"
+
+      - name: Run konsensu review (paid preset)
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          bun consensus-review.ts diff.patch \
+            --preset=cloud_paid_v1 \
+            --pr ${{ inputs.pr_number }} \
+            --review-only

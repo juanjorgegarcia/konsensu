@@ -1,0 +1,26 @@
+{
+  "source_repo": "sympy/sympy",
+  "source_issue_url": "https://github.com/sympy/sympy/issues/23413",
+  "swe_bench_id": "sympy__sympy-23413",
+  "base_commit": "10de1a18a0efac0b19b611e40c928250dda688bf",
+  "environment_setup_commit": "9a6104eab0ea7ac191a09c24f3e2d79dcd66bda5",
+  "version": "1.11",
+  "difficulty": "15 min - 1 hour",
+  "category": "refactor",
+  "category_confidence": 0.5,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 1,
+    "refactor": 1,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bcosmetic\\b|\\bformatting\\b|\\bstyle\\b"
+  ],
+  "fix_patch_hash": "sha256:fb2076f93a6f3c846ad01c5ed6016131b16d192d3d03b4e4e03b3183e15eeb0e",
+  "test_patch_hash": "sha256:b9d06681718200bac5fca23916e07681baaf16addd2394dd8f44599b41df6a84",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "bug with HNF removing rows\nI expect\r\n`np.flip (hermite_normal_form (Matrix (np.flip (np.array ([[5, 8, 12], [0, 0, 1]]))).T).T))`\r\nto give\r\n`[[5,  8, 0], [0,  0, 1]]`\r\nbut instead I get\r\n`[[5,  8, 0]]`\r\nIt seems to be falsely identifying my matrix as rank-deficient and removing the row when I try to achieve a row-style HNF using flips and transposes.\n"
+}

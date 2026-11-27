@@ -1,0 +1,10 @@
+{
+  "bug_id": "youtube-dl-2",
+  "project": "youtube-dl",
+  "bug_number": 2,
+  "affected_file": "youtube_dl/extractor/common.py",
+  "affected_line": 2007,
+  "category": "logic_error",
+  "buggy_commit": "",
+  "fixed_commit": ""
+}

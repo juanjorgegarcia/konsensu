@@ -1,0 +1,98 @@
+#cloud-config
+# konsensu runner cloud-init — VM1
+# Spec: docs/specs/2026-05-14-cloud-runner-provisioning-design.md §3, §4
+hostname: {{hostname}}
+preserve_hostname: false
+
+package_update: true
+package_upgrade: true
+packages:
+  - curl
+  - jq
+  - git
+  - unzip
+  - build-essential
+  - ufw
+  - fail2ban
+  - unattended-upgrades
+
+users:
+  # NOPASSWD:ALL is intentional for the runner: ufw + Tailscale-only ingress
+  # confines this VM to the tailnet, so unattended `sudo` is the standard
+  # pattern for self-hosted CI runners. If you tighten the network posture
+  # later, narrow this scope (e.g., NOPASSWD:/usr/bin/apt, etc.).
+  - name: konsensu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    groups: [users, sudo]
+
+write_files:
+  - path: /etc/konsensu/presets/default
+    permissions: "0644"
+    content: |
+      {{preset_default}}
+  - path: /etc/konsensu/presets/paid_template
+    permissions: "0644"
+    content: |
+      {{preset_paid_template}}
+
+runcmd:
+  # ── Tailscale install + connect ─────────────────────────────────────
+  - curl -fsSL https://tailscale.com/install.sh | sh
+  - tailscale up --authkey={{tailscale_authkey_placeholder}} --hostname={{hostname}} --ssh
+  # ── ufw default-deny inbound, allow tailnet SSH only ────────────────
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow in on tailscale0 to any port 22 proto tcp
+  - ufw --force enable
+  # ── fail2ban (cheap insurance on SSH brute attempts) ────────────────
+  - systemctl enable fail2ban
+  - systemctl start fail2ban
+  # ── unattended-upgrades ─────────────────────────────────────────────
+  - dpkg-reconfigure --priority=low unattended-upgrades
+  # ── bun (konsensu runtime) ──────────────────────────────────────────
+  # `runuser` (not `sudo`) because Hetzner Ubuntu image flags root with
+  # "password must be changed" — sudo's PAM account stack rejects root in
+  # that state before reaching the NOPASSWD rule. See cloud-init.test.ts (d4).
+  - runuser -u konsensu -- bash -lc 'curl -fsSL https://bun.sh/install | bash'
+  # ── node 22 LTS (for Pulumi + tooling) ─────────────────────────────
+  - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+  - apt-get install -y nodejs
+  # ── gh CLI ──────────────────────────────────────────────────────────
+  - curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+  - chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
+  - echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list
+  - apt-get update && apt-get install -y gh
+  # ── GitHub Actions self-hosted runner ───────────────────────────────
+  # Single shell to preserve `cd` context across the download/extract/config chain.
+  - |
+    mkdir -p /home/konsensu/actions-runner
+    cd /home/konsensu/actions-runner
+    curl -fsSL -o runner.tar.gz https://github.com/actions/runner/releases/download/v{{gh_runner_version}}/actions-runner-linux-arm64-{{gh_runner_version}}.tar.gz
+    tar xzf runner.tar.gz
+    chown -R konsensu:konsensu /home/konsensu/actions-runner
+    runuser -u konsensu -- bash -lc 'cd /home/konsensu/actions-runner && ./config.sh --unattended --url {{gh_runner_url}} --token {{gh_runner_token_placeholder}} --labels {{gh_runner_labels_csv}} --name {{hostname}}'
+    ./svc.sh install konsensu
+    ./svc.sh start
+  # ── LLM CLIs for Modules A/C (review loop + diagnostics probes) ─────
+  # Spec: docs/specs/2026-05-14-runner-host-platform-design.md §3.
+  # Auth is post-provision interactive (browser OAuth / API key file) — we
+  # NEVER bake API keys into cloud-init. After first boot, the operator runs
+  # `claude auth login`, `codex auth login`, `gemini auth login` etc.
+  # `runuser` (not `sudo`) per cloud-init.test.ts d4 — see comment near `bun`.
+  - runuser -u konsensu -- bash -lc 'bun install -g @anthropic-ai/claude-code'
+  - runuser -u konsensu -- bash -lc 'bun install -g @openai/codex'
+  - runuser -u konsensu -- bash -lc 'bun install -g @google/gemini-cli'
+  # TODO verify install method: opencode npm package name has varied across
+  # forks (`opencode-ai` vs `opencode` vs `@anomaly-innovation/opencode`).
+  # `opencode-ai` is the current canonical sst.dev publisher; revisit on
+  # first deploy if the binary doesn't land on PATH.
+  - runuser -u konsensu -- bash -lc 'bun install -g opencode-ai'
+  # ── Ollama (Module F: binary present, daemon disabled by default) ───
+  # Dispatchers route to user's dev box over Tailscale, so the VM-local
+  # daemon stays off until a future ADR enables it.
+  - curl -fsSL https://ollama.com/install.sh | sh
+  - systemctl disable ollama
+  - systemctl stop ollama || true
+
+final_message: "konsensu runner $HOSTNAME ready in $UPTIME seconds"

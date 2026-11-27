@@ -1,0 +1,26 @@
+{
+  "source_repo": "matplotlib/matplotlib",
+  "source_issue_url": "https://github.com/matplotlib/matplotlib/issues/24970",
+  "swe_bench_id": "matplotlib__matplotlib-24970",
+  "base_commit": "a3011dfd1aaa2487cce8aa7369475533133ef777",
+  "environment_setup_commit": "73909bcb408886a22e2b84581d6b9e6d9907c813",
+  "version": "3.6",
+  "difficulty": "15 min - 1 hour",
+  "category": "API",
+  "category_confidence": 0.75,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 1,
+    "refactor": 0,
+    "API": 3,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bdeprecat(?:e|ed|ion)\\b"
+  ],
+  "fix_patch_hash": "sha256:a11efd33e01e34a72a6e5f055db3fcc85eeffb2112329e6e035ab5079afa63e0",
+  "test_patch_hash": "sha256:9fca87414fac9300d72f4df4be1324184228a8d165620e2908133162e39d919f",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "[Bug]: NumPy 1.24 deprecation warnings\n### Bug summary\r\n\r\nStarting NumPy 1.24 I observe several deprecation warnings.\r\n\r\n\r\n### Code for reproduction\r\n\r\n```python\r\nimport matplotlib.pyplot as plt\r\nimport numpy as np\r\n\r\nplt.get_cmap()(np.empty((0, ), dtype=np.uint8))\r\n```\r\n\r\n\r\n### Actual outcome\r\n\r\n```\r\n/usr/lib/python3.10/site-packages/matplotlib/colors.py:730: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 257 to uint"
+}

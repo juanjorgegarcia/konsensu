@@ -1,0 +1,26 @@
+{
+  "source_repo": "scikit-learn/scikit-learn",
+  "source_issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13496",
+  "swe_bench_id": "scikit-learn__scikit-learn-13496",
+  "base_commit": "3aefc834dce72e850bff48689bea3c7dff5f3fad",
+  "environment_setup_commit": "7813f7efb5b2012412888b69e73d76f2df2b50b6",
+  "version": "0.21",
+  "difficulty": "<15 min fix",
+  "category": "test-coverage",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 4
+  },
+  "category_matched_keywords": [
+    "\\b(?:add|added|adding|missing)[ \\t]+(?:a |new |regression )?tests?\\b"
+  ],
+  "fix_patch_hash": "sha256:01a911f7883efec86adb960ec5819e5d06a75edbc86fee097d00bad123bdec29",
+  "test_patch_hash": "sha256:d19944bb26313ad80921a7af040da991ff2f090609271c40b11540e601429b39",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Expose warm_start in Isolation forest\nIt seems to me that `sklearn.ensemble.IsolationForest` supports incremental addition of new trees with the `warm_start` parameter of its parent class, `sklearn.ensemble.BaseBagging`.\r\n\r\nEven though this parameter is not exposed in `__init__()` , it gets inherited from `BaseBagging` and one can use it by changing it to `True` after initialization. To make it work, you have to also increment `n_estimators` on every iteration. \r\n\r\nIt took me a while to notice t"
+}

@@ -1,0 +1,27 @@
+{
+  "source_repo": "django/django",
+  "source_issue_url": "https://github.com/django/django/issues/11740",
+  "swe_bench_id": "django__django-11740",
+  "base_commit": "003bb34b218adb23d1a7e67932a6ba9b3c4dcc81",
+  "environment_setup_commit": "419a78300f7cd27611196e1e464d50fd0385ff27",
+  "version": "3.0",
+  "difficulty": "15 min - 1 hour",
+  "category": "logic",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 3,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bunexpected (?:result|behavior|output|value)\\b",
+    "\\bbug\\b"
+  ],
+  "fix_patch_hash": "sha256:87a8df03c5a6c48e26c26af2b41d2c9d67e197947dfb94bdbda1f07a3c613d85",
+  "test_patch_hash": "sha256:39566a033641a244cf5e6785c6b8ca70731428173a23b0c68423233c812c3298",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Change uuid field to FK does not create dependency\nDescription\n\t \n\t\t(last modified by Simon Charette)\n\t \nHi! I am new in django community, so please help me, because i really dont know is it really \"bug\".\nI have a django project named \"testproject\" and two apps: testapp1, testapp2.\nIt will be simpler to understand, with this example:\n# TestApp1(models.py):\nclass App1(models.Model):\n\tid = models.UUIDField(primary_key=True, unique=True, default=uuid.uuid4, editable=False, verbose_name=_('identifie"
+}

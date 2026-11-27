@@ -1,0 +1,10 @@
+{
+  "bug_id": "tqdm-2",
+  "project": "tqdm",
+  "bug_number": 2,
+  "affected_file": "tqdm/std.py",
+  "affected_line": 485,
+  "category": "logic_error",
+  "buggy_commit": "",
+  "fixed_commit": ""
+}

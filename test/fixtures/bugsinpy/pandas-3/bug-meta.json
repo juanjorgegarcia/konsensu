@@ -1,0 +1,10 @@
+{
+  "bug_id": "pandas-3",
+  "project": "pandas",
+  "bug_number": 3,
+  "affected_file": "pandas/core/series.py",
+  "affected_line": 4684,
+  "category": "type_error",
+  "buggy_commit": "",
+  "fixed_commit": ""
+}

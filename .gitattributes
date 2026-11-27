@@ -1,0 +1,6 @@
+# Force LF for all shell scripts — CRLF causes $((arithmetic)) parse failures in Git Bash
+*.sh text eol=lf
+*.ts text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.patch text eol=lf

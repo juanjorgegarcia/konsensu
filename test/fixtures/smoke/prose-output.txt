@@ -1,0 +1,1 @@
+The code looks fine to me. There is a hardcoded password on line 11 which is a security concern. You should use environment variables instead. Overall the structure is acceptable but security needs improvement.

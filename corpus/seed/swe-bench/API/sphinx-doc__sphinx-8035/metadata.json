@@ -1,0 +1,26 @@
+{
+  "source_repo": "sphinx-doc/sphinx",
+  "source_issue_url": "https://github.com/sphinx-doc/sphinx/issues/8035",
+  "swe_bench_id": "sphinx-doc__sphinx-8035",
+  "base_commit": "5e6da19f0e44a0ae83944fb6ce18f18f781e1a6e",
+  "environment_setup_commit": "f92fa6443fe6f457ab0c26d41eb229e825fda5e1",
+  "version": "3.2",
+  "difficulty": "15 min - 1 hour",
+  "category": "API",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 0,
+    "refactor": 0,
+    "API": 3,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bdeprecat(?:e|ed|ion)\\b"
+  ],
+  "fix_patch_hash": "sha256:df08828f20bd5271c881a193025cc3ff6c6258d1dcd7d49b860591fed2aada41",
+  "test_patch_hash": "sha256:ba65ba909b39211f4295412af67f61e523b331d6c7b7ef90dcf0c4b630862835",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "Support defining specific `:private-members:` for autodoc\n**Is your feature request related to a problem? Please describe.**\r\nCurrently, if I'm using autodoc, the `:private-members:` option does not allow specification of which private members to document. The current behavior is to document all private members, but what if I would only like to document 1 or 2?\r\n\r\n**Describe the solution you'd like**\r\nFor `:private-members:` to take arguments, similarly to how `:members:` currently works\r\n\r\n**De"
+}

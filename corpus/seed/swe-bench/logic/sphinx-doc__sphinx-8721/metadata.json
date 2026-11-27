@@ -1,0 +1,26 @@
+{
+  "source_repo": "sphinx-doc/sphinx",
+  "source_issue_url": "https://github.com/sphinx-doc/sphinx/issues/8721",
+  "swe_bench_id": "sphinx-doc__sphinx-8721",
+  "base_commit": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+  "environment_setup_commit": "4f8cb861e3b29186b38248fe81e4944fd987fcce",
+  "version": "3.5",
+  "difficulty": "<15 min fix",
+  "category": "logic",
+  "category_confidence": 1.0,
+  "category_scores": {
+    "security": 0,
+    "perf": 0,
+    "logic": 1,
+    "refactor": 0,
+    "API": 0,
+    "test-coverage": 0
+  },
+  "category_matched_keywords": [
+    "\\bbug\\b"
+  ],
+  "fix_patch_hash": "sha256:b280454dbde68b9fd743d03c4d07172306c61477330f337287c48af6e8fced04",
+  "test_patch_hash": "sha256:58f6ddb683f14cee7ab55e9c33a32dd141d2fffb5f8f366d0a3037f214b67227",
+  "selection_seed": 11052026,
+  "swe_bench_problem_statement_excerpt": "viewcode creates pages for epub even if `viewcode_enable_epub=False` on `make html epub`\n**Describe the bug**\r\nviewcode creates pages for epub even if `viewcode_enable_epub=False` on `make html epub`\r\n\r\n**To Reproduce**\r\n```\r\n$ make html epub\r\n```\r\n\r\n**Expected behavior**\r\nmodule pages should not be created for epub by default.\r\n\r\n**Your project**\r\nNo\r\n\r\n**Screenshots**\r\nNo\r\n\r\n**Environment info**\r\n- OS: Mac\r\n- Python version: 3.9.1\r\n- Sphinx version: HEAD of 3.x\r\n- Sphinx extensions:  sphinx.ex"
+}

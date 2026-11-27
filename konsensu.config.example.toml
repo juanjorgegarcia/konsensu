@@ -1,0 +1,73 @@
+# konsensu.config.toml — declarative intent for konsensu init provision.
+#
+# Copy this file to konsensu.config.toml and edit values for your environment.
+# Secret values are NEVER stored here; only secret NAMES are declared. Set the
+# actual values via environment variables when running `konsensu init provision`.
+#
+# Spec: docs/specs/2026-05-14-cloud-runner-provisioning-design.md §5.1
+
+[provision]
+provider = "oracle"            # "oracle" (free, capacity-scarce) or "hetzner" (paid ~€6.49/mo, stable)
+region = "us-ashburn-1"        # Oracle only: MUST match your tenancy's home region (Always Free A1 lives there).
+                               # Discover with: `oci iam tenancy get --tenancy-id <ocid> --query 'data."home-region-key"'`
+                               # Common home regions: us-ashburn-1, eu-frankfurt-1, sa-saopaulo-1. The preflight script
+                               # (scripts/preflight-oracle.sh) cross-checks this for you.
+
+# [provision.hetzner]          # uncomment and fill if provider = "hetzner"
+# location = "fsn1"            # fsn1 (Falkenstein DE), nbg1 (Nuremberg DE), hel1 (Helsinki FI),
+#                              # ash (Ashburn US-east), hil (Hillsboro US-west)
+# server_type = "cax21"        # see table below; cax21 = ARM 4 vCPU / 8 GB / ~€6.49/mo (8 GB needed for 5+ modules)
+# image = "ubuntu-24.04"
+#
+# Hetzner CAX/CPX shapes (as of 2026-Q2; check status.hetzner.com for current pricing):
+#   cax11    ARM    2 vCPU / 4 GB  / 40 GB SSD     ~€3.79/mo    minimal — light load only
+#   cax21    ARM    4 vCPU / 8 GB  / 80 GB SSD     ~€6.49/mo    runner sweet-spot
+#   cax31    ARM    8 vCPU / 16 GB / 160 GB SSD    ~€12.49/mo
+#   cpx11    x86    2 vCPU / 2 GB  / 40 GB SSD     ~€4.49/mo    fallback if ARM image issues
+#   cpx21    x86    3 vCPU / 4 GB  / 80 GB SSD     ~€6.99/mo
+#
+# Hetzner has flat pricing — no spot/burst surprises. All shapes get public IPv4/v6 + 20 TB egress/mo.
+
+[provision.vms.runner]
+shape = "VM.Standard.A1.Flex"
+ocpus = 2
+memory_gb = 12
+labels = ["self-hosted", "linux", "arm64", "konsensu", "runner"]
+boot_image = "Canonical-Ubuntu-24.04-aarch64"  # human-readable hint; live OCID resolved at plan time
+
+[provision.networking]
+tailscale_required = true
+ufw_default_deny = true
+ssh_only_from_tailnet = true
+# VCN + Subnet are Pulumi-managed (created by providers/network.ts). Both must be RFC1918.
+# Subnet CIDR must fit inside the VCN CIDR. OCI rejects invalid combinations at apply time.
+vcn_cidr = "10.0.0.0/16"
+subnet_cidr = "10.0.0.0/24"
+
+[provision.secrets]
+# Names only. Set values via env at apply time:
+#   export TAILSCALE_AUTHKEY=tskey-...
+#   export GH_RUNNER_TOKEN=...
+#   export OPENROUTER_API_KEY=sk-or-...
+#   konsensu init provision apply --secrets-from=env
+required = ["TAILSCALE_AUTHKEY", "GH_RUNNER_TOKEN", "OPENROUTER_API_KEY"]
+optional = ["ANTHROPIC_API_KEY"]  # enables claude-review GHA control on the runner
+
+[provision.presets]
+default = "kuroboto_zero_cost"        # free-only preset; every workflow run
+paid_template = "cloud_paid_v1"       # paid OpenRouter; opt-in via workflow_dispatch
+                                       # Cost guardrail: $5/mo cap on OpenRouter
+                                       # account before paid preset is exercised.
+
+[review]
+# Output tone for sticky comment + arbiter bubble + GH check-run summary.
+# - "narrative" (default): existing verbose Markdown.
+# - "caveman": terse, fragment-style, severity-emoji per-line findings.
+# CLI flag --tone=<value> overrides this.
+tone = "narrative"
+
+# Intensity applies when tone = "caveman". No-op for narrative.
+# - "lite": drop hedging/filler, keep articles.
+# - "full" (default): drop articles, fragments OK.
+# - "ultra": abbreviate common prose words (auth/config/impl/etc).
+tone_intensity = "full"

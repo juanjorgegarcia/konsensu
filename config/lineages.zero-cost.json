@@ -1,0 +1,27 @@
+{
+  "_doc": "Bundled konsensu lineages config (zero_cost CLI baseline). Replaces ~/.claude-octopus/config/lineages.json for konsensu's CLI dispatch path — see ADR 004 §Update 2026-05-20 for the spec deviation that decoupled konsensu from a live Octopus install. Override via env: KONSENSU_LINEAGES_PATH=<path>.",
+  "version": "2",
+  "scope": "konsensu",
+  "active": "konsensu_zero_cost_cli",
+  "presets": {
+    "konsensu_zero_cost_cli": {
+      "name": "Zero-cost CLI baseline",
+      "description": "Five free local CLIs (claude, codex, gemini, opencode, ollama) + OpenRouter free-tier auto-selection. No paid LLM provider invoked. Matches the kuroboto_zero_cost preset shipped historically via Octopus.",
+      "providers": [
+        "claude",
+        "codex",
+        "gemini",
+        "opencode",
+        "ollama",
+        "openrouter:auto_free"
+      ],
+      "merge_threshold": 85,
+      "plateau_delta": 5,
+      "quorum_min_count": 4,
+      "quorum_min_lineages": 3,
+      "auto_merge": {
+        "enabled": false
+      }
+    }
+  }
+}

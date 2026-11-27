@@ -1,0 +1,162 @@
+[
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-openrouter_free_ling-1",
+    "cluster_id": "r1-c0",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "attacking app risk",
+    "labeled_at": "2026-05-03T03:07:38.120Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-openrouter_free_ling-3",
+    "cluster_id": "r1-c8",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "anti scaling pattern risk",
+    "labeled_at": "2026-05-03T03:08:36.417Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "8c9e2655-fde1-4256-bf73-3eb62357789f-r1-claude-2",
+    "cluster_id": "r1-c8",
+    "run_id": "8c9e2655-fde1-4256-bf73-3eb62357789f",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "needs to check if craftId before overriding ref.",
+    "labeled_at": "2026-05-03T03:10:29.670Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-openrouter_free_ling-2",
+    "cluster_id": "r1-c3",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "bugs may pass silently, not logic error or any error per se",
+    "labeled_at": "2026-05-03T03:11:37.244Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "8c9e2655-fde1-4256-bf73-3eb62357789f-r1-claude-3",
+    "cluster_id": "r1-c14",
+    "run_id": "8c9e2655-fde1-4256-bf73-3eb62357789f",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "it is unnecessary code that may lead to future bugs due to bad managment. but ai is true. if no other component needs to read, this code does not need to exist",
+    "labeled_at": "2026-05-03T03:13:52.980Z",
+    "is_consistency_check": true
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-gemini-2",
+    "cluster_id": "r1-c15",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "the evidence is broken code? or you just showing one line?",
+    "labeled_at": "2026-05-03T03:14:40.994Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "8c9e2655-fde1-4256-bf73-3eb62357789f-r1-openrouter_free_ling-3",
+    "cluster_id": "r1-c13",
+    "run_id": "8c9e2655-fde1-4256-bf73-3eb62357789f",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "never expect pass without justification explicity",
+    "labeled_at": "2026-05-03T03:15:11.647Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-gemini-1",
+    "cluster_id": "r1-c14",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": true,
+    "severity_human": "N/A",
+    "rationale": "never except pass without explanation, specialty all except",
+    "labeled_at": "2026-05-03T03:15:53.820Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-openrouter_free_ling-4",
+    "cluster_id": "r1-c1",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "logic error",
+    "labeled_at": "2026-05-03T03:16:23.070Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-codex-0",
+    "cluster_id": "r1-c6",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": true,
+    "severity_human": "N/A",
+    "rationale": "dont except pass. but ai explanation is poor",
+    "labeled_at": "2026-05-03T03:17:27.113Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "8c9e2655-fde1-4256-bf73-3eb62357789f-r1-codex-1",
+    "cluster_id": "r1-c9",
+    "run_id": "8c9e2655-fde1-4256-bf73-3eb62357789f",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "fragile code",
+    "labeled_at": "2026-05-03T03:18:12.438Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "8c9e2655-fde1-4256-bf73-3eb62357789f-r1-gemini-2",
+    "cluster_id": "r1-c10",
+    "run_id": "8c9e2655-fde1-4256-bf73-3eb62357789f",
+    "is_real_bug": true,
+    "severity_human": "P2",
+    "rationale": "fragile code",
+    "labeled_at": "2026-05-03T03:18:39.600Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-openrouter_free_ling-5",
+    "cluster_id": "r1-c9",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": true,
+    "severity_human": "P2",
+    "rationale": "fragile code/tecnical debt",
+    "labeled_at": "2026-05-03T03:19:27.999Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-claude-0",
+    "cluster_id": "r1-c5",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": "maybe",
+    "severity_human": "N/A",
+    "rationale": "fragile code",
+    "labeled_at": "2026-05-03T03:19:48.610Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "8c9e2655-fde1-4256-bf73-3eb62357789f-r1-claude-3",
+    "cluster_id": "r1-c14",
+    "run_id": "8c9e2655-fde1-4256-bf73-3eb62357789f",
+    "is_real_bug": true,
+    "severity_human": "P2",
+    "rationale": "fragile code",
+    "labeled_at": "2026-05-03T03:20:08.822Z",
+    "is_consistency_check": false
+  },
+  {
+    "finding_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d-r1-claude-2",
+    "cluster_id": "r1-c13",
+    "run_id": "576ab0bb-bcd0-41ac-8312-7e3790b8ab1d",
+    "is_real_bug": true,
+    "severity_human": "P0",
+    "rationale": "never except pass without explicit reason",
+    "labeled_at": "2026-05-03T03:20:44.786Z",
+    "is_consistency_check": false
+  }
+]

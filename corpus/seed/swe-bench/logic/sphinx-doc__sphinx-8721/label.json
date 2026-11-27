@@ -1,0 +1,14 @@
+{
+  "was_buggy": true,
+  "bug_summary": "viewcode creates pages for epub even if `viewcode_enable_epub=False` on `make html epub`",
+  "fix_summary": "single-file fix in sphinx/ext/viewcode.py",
+  "label_source": "swe_bench",
+  "FAIL_TO_PASS": [
+    "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_ext_viewcode.py::test_viewcode_epub_enabled",
+    "tests/test_ext_viewcode.py::test_linkcode",
+    "tests/test_ext_viewcode.py::test_local_source_files"
+  ]
+}

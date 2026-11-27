@@ -1,0 +1,13 @@
+{
+  "was_buggy": true,
+  "bug_summary": "bug with HNF removing rows",
+  "fix_summary": "single-file fix in sympy/polys/matrices/normalforms.py",
+  "label_source": "swe_bench",
+  "FAIL_TO_PASS": [
+    "test_hermite_normal"
+  ],
+  "PASS_TO_PASS": [
+    "test_smith_normal",
+    "test_smith_normal_deprecated"
+  ]
+}
