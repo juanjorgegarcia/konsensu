@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "konsensu: cross-model agreement in LLM code review depends on the finding-matching rule"
+type: software
+authors:
+  - family-names: Garcia
+    given-names: Juan Jorge
+version: 1.0.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/juanjorgegarcia/konsensu"
+abstract: >-
+  konsensu dispatches the same code review to 13+ LLM families, normalises and
+  clusters their findings, and stores every run as a replayable artifact. The
+  main result is methodological: measured cross-model agreement depends almost
+  entirely on the rule used to decide when two findings are the same. On the
+  project's own corpus the merge rate moves from 0.4% to 50% when only that rule
+  changes; on the released data of the c-CRAB benchmark (four commercial review
+  tools) agreement moves from 0% to 60%. The project's original headline claim
+  was retracted. Data and scripts to reproduce both results are included.
+keywords:
+  - large language models
+  - code review
+  - LLM evaluation
+  - inter-model agreement
+  - reproducibility
