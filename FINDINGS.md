@@ -74,6 +74,8 @@ kind of identity functions used in text-based comparisons:
 | `file │ type` | 2038 | 546 | 26.8% | 59/59 | 120/125 |
 | `file` | 919 | 552 | **60.1%** | 59/59 | 125/125 |
 
+Confidence intervals and significance tests for this table: `docs/research/2026-11-28-ccrab-statistics.md`.
+
 On the same findings, measured cross-tool agreement ranges from 0% to 60%
 depending only on the matcher. The strict text rule misses every case where the
 tests show the tools converged; the loose rules catch them all but also report
