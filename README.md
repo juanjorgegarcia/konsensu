@@ -1,6 +1,6 @@
 # konsensu
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24618275.svg)](https://doi.org/10.5281/zenodo.24618275)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24618274.svg)](https://doi.org/10.5281/zenodo.24618274)
 
 > Does a panel of LLMs from different vendors actually help review code —
 > and if so, at which layer?

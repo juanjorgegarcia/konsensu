@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Garcia
     given-names: Juan Jorge
-version: 1.0.1
-date-released: 2026-11-28
+version: 1.0.2
+date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/juanjorgegarcia/konsensu"
 abstract: >-
