@@ -15,7 +15,7 @@ abstract: >-
   main result is methodological: measured cross-model agreement depends almost
   entirely on the rule used to decide when two findings are the same. On the
   project's own corpus the merge rate moves from 0.4% to 50% when only that rule
-  changes; on the released data of the c-CRAB benchmark (four commercial review
+  changes; on the released data of the c-CRAB benchmark (four review
   tools) agreement moves from 0% to 60%. The project's original headline claim
   was retracted. Data and scripts to reproduce both results are included.
 keywords:

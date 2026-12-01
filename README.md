@@ -27,8 +27,7 @@ AI's Star Chamber, 2ndOpinion and `agent-pragma` all ship fan-out plus structure
 findings plus agreement tiers — and the central claim did not survive contact with
 the literature in the shape it was written.
 
-**Current deliverable:** a registered report targeting MSR 2027, Stage 1 due
-**20 Nov 2026**. See
+A registered report for MSR 2027 was drafted and **not submitted**. The protocol is kept in
 [`docs/research/2026-09-13-registered-report-protocol-v0.md`](docs/research/2026-09-13-registered-report-protocol-v0.md).
 
 ## How this project got here
@@ -43,7 +42,7 @@ direction was wrong. The full record, written as it happened, is in
 | 30 Apr 2026 | A pre-registered study inside kuroboto: the same review prompt over 4 PRs and 8 model lineages | It reported **+444%** unique high-severity findings for the cross-vendor union over Anthropic-only. That looked like a product. |
 | May 2026 | konsensu as a product: a free-first, cross-vendor "consensus" reviewer to make autonomous coding agents trustworthy | Built fast: dispatch to 13+ lineages, normalisation, clustering, verdicts, cloud runners, replayable runs. 1,687 findings collected. |
 | 12–14 Sep 2026 | Reality check | Prior art already shipped the pipeline; the literature shows LLM errors are correlated; a matcher sweep showed the "near-zero overlap" behind +444% was mostly an artifact of how findings were matched. The product claims were retracted and the repo became a research programme, with a registered-report protocol for MSR 2027. |
-| Nov 2026 | Concluded | The registered report was not submitted. The matcher result was replicated on a published benchmark's data (c-CRAB), and the repository was published with [`FINDINGS.md`](FINDINGS.md). |
+| Nov 2026 | Concluded | The registered report was not submitted. The matcher result was repeated on a published benchmark's data (c-CRAB), and the repository was published with [`FINDINGS.md`](FINDINGS.md). |
 
 What stayed constant was the question — *does model diversity make code review more
 trustworthy?* — and the habit of writing claims down before testing them, which is
@@ -86,8 +85,10 @@ free-text title, and titles name project-specific symbols, so two models describ
 the same bug rarely produce the same string.
 
 Every union, overlap and Jaccard figure in this literature depends on a choice like
-this, and no paper specifies its rule well enough to reproduce. That is now one of
-the research questions rather than a footnote.
+this. The general point is not new: usability research showed it in 2008 (Hornbæk &
+Frøkjær, *Interacting with Computers* 20), and VulnBench 2.0 (arXiv:2610.38617) rescored
+security tools under 20 rules. An earlier version of this file said no paper specified
+its rule; that was too strong.
 
 ## What the research asks
 

@@ -1,6 +1,13 @@
 # c-CRAB matcher sweep: uncertainty estimates
 
-Date: 2026-11-28. Companion to FINDINGS.md, Result 1b.
+Date: 2026-11-28, corrected 2026-12-01. Companion to FINDINGS.md, Result 1b.
+
+> **Correction (2026-12-01).** The first version read every tool with Claude Code's
+> field names. PR-Agent calls them `start_line` and `issue_content` and emits no
+> `type`, so its 524 findings (15% of 3,528) entered with no line and no text. All
+> numbers below are recomputed. The file/line rule changed most (28.4% to 34.4%);
+> the 0% to 60.1% range did not change. Rules that use `type` cannot match PR-Agent
+> with any other tool.
 
 ## Question
 
@@ -40,9 +47,9 @@ Reproduce: `python3 -I scripts/ccrab-stats.py <extracted c-CRAB root>`.
 
 | identity function | groups | multi-tool groups | merge rate | 95% CI |
 | --- | ---: | ---: | ---: | --- |
-| `file │ type │ description[0:120]` | 3372 | 0 | 0.0% | [0.0%, 0.0%] |
-| `file │ type │ line//10` | 2781 | 370 | 13.3% | [11.8%, 14.9%] |
-| `file │ line//10` | 2166 | 615 | 28.4% | [26.1%, 30.8%] |
+| `file │ type │ description[0:120]` | 3528 | 0 | 0.0% | [0.0%, 0.0%] |
+| `file │ type │ line//10` | 2881 | 370 | 12.8% | [11.4%, 14.3%] |
+| `file │ line//10` | 2015 | 693 | 34.4% | [31.8%, 37.2%] |
 | `file │ type` | 2038 | 546 | 26.8% | [24.8%, 28.9%] |
 | `file` | 919 | 552 | 60.1% | [56.4%, 64.1%] |
 
@@ -52,7 +59,7 @@ Reproduce: `python3 -I scripts/ccrab-stats.py <extracted c-CRAB root>`.
 | --- | ---: | --- | ---: | --- | ---: | --- | ---: | --- |
 | `file │ type │ description[0:120]` | 0/59 = 0.0% | [0.0%, 6.1%] | 0/125 = 0.0% | [0.0%, 3.0%] | n/a | n/a | 0.000 | [0.000, 0.000] |
 | `file │ type │ line//10` | 54/59 = 91.5% | [81.6%, 96.3%] | 97/125 = 77.6% | [69.5%, 84.0%] | 35.8% | [28.2%, 43.7%] | 0.514 | [0.429, 0.596] |
-| `file │ line//10` | 59/59 = 100.0% | [93.9%, 100.0%] | 122/125 = 97.6% | [93.2%, 99.2%] | 32.6% | [26.0%, 39.6%] | 0.492 | [0.412, 0.567] |
+| `file │ line//10` | 59/59 = 100.0% | [93.9%, 100.0%] | 123/125 = 98.4% | [94.4%, 99.6%] | 32.4% | [25.8%, 39.3%] | 0.490 | [0.410, 0.565] |
 | `file │ type` | 59/59 = 100.0% | [93.9%, 100.0%] | 120/125 = 96.0% | [91.0%, 98.3%] | 33.0% | [26.3%, 39.9%] | 0.496 | [0.416, 0.570] |
 | `file` | 59/59 = 100.0% | [93.9%, 100.0%] | 125/125 = 100.0% | [97.0%, 100.0%] | 32.1% | [25.5%, 39.1%] | 0.486 | [0.407, 0.562] |
 
@@ -65,14 +72,14 @@ b = instances where only rule A claims agreement, c = only rule B. No multiple-c
 | rule A | rule B | verified-agreement: b / c | p | other: b / c | p |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `file │ type │ description[0:120]` | `file │ type │ line//10` | 0 / 54 | 1.1e-16 | 0 / 97 | 1.3e-29 |
-| `file │ type │ description[0:120]` | `file │ line//10` | 0 / 59 | 3.5e-18 | 0 / 122 | 3.8e-37 |
+| `file │ type │ description[0:120]` | `file │ line//10` | 0 / 59 | 3.5e-18 | 0 / 123 | 1.9e-37 |
 | `file │ type │ description[0:120]` | `file │ type` | 0 / 59 | 3.5e-18 | 0 / 120 | 1.5e-36 |
 | `file │ type │ description[0:120]` | `file` | 0 / 59 | 3.5e-18 | 0 / 125 | 4.7e-38 |
-| `file │ type │ line//10` | `file │ line//10` | 0 / 5 | 0.062 | 0 / 25 | 6.0e-08 |
+| `file │ type │ line//10` | `file │ line//10` | 0 / 5 | 0.062 | 0 / 26 | 3.0e-08 |
 | `file │ type │ line//10` | `file │ type` | 0 / 5 | 0.062 | 0 / 23 | 2.4e-07 |
 | `file │ type │ line//10` | `file` | 0 / 5 | 0.062 | 0 / 28 | 7.5e-09 |
-| `file │ line//10` | `file │ type` | 0 / 0 | 1 | 5 / 3 | 0.727 |
-| `file │ line//10` | `file` | 0 / 0 | 1 | 0 / 3 | 0.250 |
+| `file │ line//10` | `file │ type` | 0 / 0 | 1 | 5 / 2 | 0.453 |
+| `file │ line//10` | `file` | 0 / 0 | 1 | 0 / 2 | 0.500 |
 | `file │ type` | `file` | 0 / 0 | 1 | 0 / 5 | 0.062 |
 
 ## Caveats
@@ -88,7 +95,7 @@ b = instances where only rule A claims agreement, c = only rule B. No multiple-c
   c-CRAB's test generation, or from a different choice of benchmark.
 - The [0.0%, 0.0%] bootstrap interval for the strict rule is degenerate: no
   resample can contain a multi-tool group because none exists. It says nothing
-  beyond "0 of 3,372 groups".
+  beyond "0 of 3,528 groups".
 - Wilson intervals at 0/n and n/n are informative upper/lower limits, not a
   claim that the true rate is exactly 0% or 100%.
 - The McNemar p-values are not corrected for multiple comparisons; with 10
@@ -100,9 +107,9 @@ b = instances where only rule A claims agreement, c = only rule B. No multiple-c
 ## Interpretation
 
 The main result of Result 1b holds up: the 95% intervals for the merge rate do
-not overlap between the strict text rule (0.0%), the line-bucket rule (about
-12-15%), the file/type and file/line rules (about 25-31%) and the file-only rule
-(about 56-64%), so the 0%-to-60% spread is a property of the matcher, not of
+not overlap between the strict text rule (0.0%), the file/type/line rule (about
+11-14%), the file/type rule (about 25-29%), the file/line rule (about 32-37%) and
+the file-only rule (about 56-64%), so the 0%-to-60% spread is a property of the matcher, not of
 which instances happened to be sampled. As detectors of the agreement c-CRAB can
 verify, the strict text rule finds none of it (recall 0/59, upper 95% limit about
 6%), and the McNemar tests show every looser rule finds significantly more.

@@ -50,7 +50,9 @@ tar -xzf corpus/archives/runs-snapshot-20260913-public.tar.gz
 bun scripts/matcher-sweep.ts runs
 ```
 
-No paper I reviewed specifies its matching rule precisely enough to reproduce.
+Few papers I reviewed report how sensitive their numbers are to this rule. The general
+point is older than this project: see Hornbæk & Frøkjær (2008) on matching usability
+problems, and VulnBench 2.0 (arXiv:2610.38617), which rescores security tools under 20 rules.
 Result 1b checks whether the same fragility appears on a published benchmark.
 
 ## Result 1b: the same fragility on a published benchmark (c-CRAB)
@@ -68,11 +70,15 @@ kind of identity functions used in text-based comparisons:
 
 | identity function | groups | multi-tool groups | merge rate | verified-agreement instances detected | other instances where the rule claims agreement |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `file │ type │ description[0:120]` | 3372 | 0 | **0.0%** | 0/59 | 0/125 |
-| `file │ type │ line//10` | 2781 | 370 | 13.3% | 54/59 | 97/125 |
-| `file │ line//10` | 2166 | 615 | 28.4% | 59/59 | 122/125 |
+| `file │ type │ description[0:120]` | 3528 | 0 | **0.0%** | 0/59 | 0/125 |
+| `file │ type │ line//10` | 2881 | 370 | 12.8% | 54/59 | 97/125 |
+| `file │ line//10` | 2015 | 693 | 34.4% | 59/59 | 123/125 |
 | `file │ type` | 2038 | 546 | 26.8% | 59/59 | 120/125 |
 | `file` | 919 | 552 | **60.1%** | 59/59 | 125/125 |
+
+*Corrected 2026-12-01: an earlier version of this table read PR-Agent's findings with
+the wrong field names (no line, no text). The 0%–60% range is unchanged; see the note
+linked below. PR-Agent has no `type`, so rules using it cannot match its findings.*
 
 Confidence intervals and significance tests for this table: `docs/research/2026-11-28-ccrab-statistics.md`.
 

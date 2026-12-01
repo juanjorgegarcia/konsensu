@@ -66,13 +66,16 @@ def load(root):
             if iid not in instances:
                 continue
             for f in (d.get("tools", {}).get(t, {}) or {}).get("findings", []) or []:
-                line = f.get("line")
+                # PR-Agent names these fields start_line / issue_content and has no type.
+                if "description" not in f and "issue_content" not in f:
+                    raise ValueError(f"unknown finding schema in {p}: {sorted(f)}")
+                line = f["line"] if "line" in f else f.get("start_line")
                 try:
                     line = int(line)
                 except (TypeError, ValueError):
                     line = None
                 findings.append((iid, t, str(f.get("file") or ""), line, str(f.get("type") or ""),
-                                 re.sub(r"\s+", " ", str(f.get("description") or "")).strip()))
+                                 re.sub(r"\s+", " ", str(f.get("description") or f.get("issue_content") or "")).strip()))
     return union, resolved, instances, verified, findings
 
 
